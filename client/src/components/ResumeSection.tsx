@@ -64,12 +64,7 @@ const skills = [
 
 export default function ResumeSection() {
   const handleDownloadCV = () => {
-    const link = document.createElement('a');
-    link.href = cvPdf;
-    link.download = 'Sumaira_Hafeez_CV.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    window.open(cvPdf, '_blank');
   };
 
   return (
@@ -83,7 +78,7 @@ export default function ResumeSection() {
         <h2 className="text-4xl font-bold text-foreground">Resume</h2>
         <Button onClick={handleDownloadCV} data-testid="button-download-resume">
           <Download className="w-4 h-4 mr-2" />
-          Download CV
+          View CV
         </Button>
       </div>
 

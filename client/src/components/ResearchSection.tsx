@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { FileText, ExternalLink } from "lucide-react";
+import { FileText } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import researchPdf from "@assets/Research Publications Merged_1759605503219.pdf";
@@ -37,12 +37,7 @@ const publications = [
 
 export default function ResearchSection() {
   const handleDownloadPDF = () => {
-    const link = document.createElement('a');
-    link.href = researchPdf;
-    link.download = 'Research_Publications_Sumaira_Hafeez.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    window.open(researchPdf, '_blank');
   };
 
   return (
@@ -78,20 +73,11 @@ export default function ResearchSection() {
                 </p>
                 <div className="flex gap-3">
                   <Button 
-                    variant="outline" 
-                    size="sm"
-                    onClick={() => window.open(`https://doi.org/${pub.doi}`, '_blank')}
-                    data-testid={`button-doi-${index}`}
-                  >
-                    <ExternalLink className="w-4 h-4 mr-2" />
-                    DOI: {pub.doi}
-                  </Button>
-                  <Button 
                     size="sm"
                     onClick={handleDownloadPDF}
                     data-testid={`button-download-${index}`}
                   >
-                    Download PDF
+                    View PDF
                   </Button>
                 </div>
               </div>

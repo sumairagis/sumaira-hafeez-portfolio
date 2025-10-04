@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone, Download, Send } from "lucide-react";
+import { Mail, MapPin, Phone, Download } from "lucide-react";
 import { SiLinkedin, SiResearchgate, SiGooglescholar } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
@@ -7,12 +7,7 @@ import cvPdf from "@assets/Sumaira Hafeez CV_1759605402272.pdf";
 
 export default function ProfileSidebar() {
   const handleDownloadCV = () => {
-    const link = document.createElement('a');
-    link.href = cvPdf;
-    link.download = 'Sumaira_Hafeez_CV.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    window.open(cvPdf, '_blank');
   };
 
   return (
@@ -68,17 +63,7 @@ export default function ProfileSidebar() {
             onClick={handleDownloadCV}
           >
             <Download className="w-4 h-4 mr-2" />
-            Download CV
-          </Button>
-
-          <Button 
-            variant="outline" 
-            className="w-full"
-            data-testid="button-email-me"
-            onClick={() => window.location.href = 'mailto:sumaira.gis@gmail.com'}
-          >
-            <Send className="w-4 h-4 mr-2" />
-            Email Me
+            View CV
           </Button>
         </div>
 
