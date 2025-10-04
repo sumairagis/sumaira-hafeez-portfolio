@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
-import { Briefcase, GraduationCap } from "lucide-react";
+import { Briefcase, GraduationCap, Download } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
+import cvPdf from "@assets/Sumaira Hafeez CV_1759605402272.pdf";
 
 const experiences = [
   {
@@ -61,6 +63,15 @@ const skills = [
 ];
 
 export default function ResumeSection() {
+  const handleDownloadCV = () => {
+    const link = document.createElement('a');
+    link.href = cvPdf;
+    link.download = 'Sumaira_Hafeez_CV.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -68,8 +79,16 @@ export default function ResumeSection() {
       transition={{ duration: 0.4 }}
       className="space-y-12"
     >
+      <div className="flex items-center justify-between mb-8">
+        <h2 className="text-4xl font-bold text-foreground">Resume</h2>
+        <Button onClick={handleDownloadCV} data-testid="button-download-resume">
+          <Download className="w-4 h-4 mr-2" />
+          Download CV
+        </Button>
+      </div>
+
       <div>
-        <h2 className="text-4xl font-bold text-foreground mb-8">Experience</h2>
+        <h3 className="text-2xl font-semibold text-foreground mb-6">Experience</h3>
         <div className="space-y-6">
           {experiences.map((exp, index) => (
             <Card key={index} className="p-6" data-testid={`card-experience-${index}`}>
@@ -97,7 +116,7 @@ export default function ResumeSection() {
       </div>
 
       <div>
-        <h2 className="text-4xl font-bold text-foreground mb-8">Education</h2>
+        <h3 className="text-2xl font-semibold text-foreground mb-6">Education</h3>
         <div className="space-y-6">
           {education.map((edu, index) => (
             <Card key={index} className="p-6" data-testid={`card-education-${index}`}>
@@ -118,7 +137,7 @@ export default function ResumeSection() {
       </div>
 
       <div>
-        <h2 className="text-4xl font-bold text-foreground mb-8">Skills</h2>
+        <h3 className="text-2xl font-semibold text-foreground mb-6">Skills</h3>
         <Card className="p-6">
           <div className="space-y-6">
             {skills.map((skill, index) => (

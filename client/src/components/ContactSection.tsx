@@ -143,10 +143,10 @@ export default function ContactSection() {
                 <div>
                   <p className="font-medium text-foreground">Email</p>
                   <a 
-                    href="mailto:sumaira.hafeez@example.com"
+                    href="mailto:sumaira.gis@gmail.com"
                     className="text-sm text-muted-foreground hover:text-primary transition-colors"
                   >
-                    sumaira.hafeez@example.com
+                    sumaira.gis@gmail.com
                   </a>
                 </div>
               </div>
@@ -155,7 +155,7 @@ export default function ContactSection() {
                 <Phone className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium text-foreground">Phone</p>
-                  <p className="text-sm text-muted-foreground">+92 300 1234567</p>
+                  <p className="text-sm text-muted-foreground">+92 321 8345092</p>
                 </div>
               </div>
 
@@ -163,7 +163,7 @@ export default function ContactSection() {
                 <MapPin className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium text-foreground">Location</p>
-                  <p className="text-sm text-muted-foreground">Islamabad, Pakistan</p>
+                  <p className="text-sm text-muted-foreground">Sheikhupura, Pakistan</p>
                 </div>
               </div>
             </div>
